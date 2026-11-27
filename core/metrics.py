@@ -42,14 +42,13 @@ def promedio_general_likert(df: pd.DataFrame) -> float:
 
 
 def indice_satisfaccion(df: pd.DataFrame) -> float:
-    """Top-2 Box: % de respuestas que son 4 o 5."""
-    cols = get_likert_numeric_cols()
-    values = df[cols].values.flatten()
-    values = values[~pd.isna(values)]
-    if len(values) == 0:
-        return 0.0
-    top2 = sum(1 for v in values if v >= 4)
-    return (top2 / len(values)) * 100
+    """Satisfacción = promedio Likert / 5 x 100 (mismo cálculo que años anteriores).
+
+    Se usa el promedio redondeado a 2 decimales (el que muestra la tarjeta
+    "Promedio Likert"), para que ambos valores calcen.
+    """
+    prom = round(promedio_general_likert(df), 2)
+    return (prom / 5) * 100
 
 
 def calcular_nps(df: pd.DataFrame) -> dict:

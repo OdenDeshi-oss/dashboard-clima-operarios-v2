@@ -34,7 +34,7 @@ def render_kpis(df_enc: pd.DataFrame, df_inv: pd.DataFrame) -> None:
     with c4:
         st.metric("⭐ Promedio Likert", f"{prom:.2f} / 5")
     with c5:
-        st.metric("😊 Satisfacción (Top-2)", f"{sat:.1f}%")
+        st.metric("😊 Satisfacción", f"{sat:.1f}%")
     with c6:
         nps_val = nps_data["nps"]
         st.metric("📈 NPS", f"{nps_val:+.1f}")

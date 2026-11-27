@@ -40,7 +40,7 @@ def render_likert_detail(df_enc: pd.DataFrame) -> None:
     st.markdown(
         '<p style="color:#FFFFFF; font-size:1.07rem; margin:-10px 0 12px 0;">'
         'Distribución de respuestas por cada dimensión evaluada (escala 1–5). '
-        'Incluye promedio individual y porcentaje de satisfacción Top-2 (respuestas 4 y 5).'
+        'Incluye promedio individual y porcentaje de satisfacción (promedio / 5).'
         '</p>',
         unsafe_allow_html=True,
     )
@@ -52,14 +52,8 @@ def render_likert_detail(df_enc: pd.DataFrame) -> None:
         col_orig = row["Columna original"]
         prom = row["Promedio"]
         n = row["Respuestas"]
-        # Top-2 Box per question
-        likert_col = f"_likert_{key}"
-        if likert_col in df_enc.columns:
-            vals = df_enc[likert_col].dropna()
-            top2 = int((vals >= 4).sum())
-            pct_satisf = round((top2 / len(vals)) * 100, 1) if len(vals) > 0 else 0.0
-        else:
-            pct_satisf = round((prom / 5) * 100, 1)
+        # Satisfacción por pregunta = promedio / 5 x 100 (cálculo de años anteriores)
+        pct_satisf = round((prom / 5) * 100, 1)
 
         # ── Título ───────────────────────────────────────────
         st.markdown(
@@ -165,7 +159,7 @@ def render_likert_detail(df_enc: pd.DataFrame) -> None:
                     </p>
                     <hr style="border:none; border-top:2px solid #CCCCCC; margin:8px 0;">
                     <p style="color:#222222 !important; font-size:0.75rem; margin:0 0 2px 0; text-transform:uppercase; letter-spacing:0.5px; font-weight:600;">
-                        Satisfacción (Top-2)
+                        Satisfacción
                     </p>
                     <p style="color:#E8943A !important; font-size:1.6rem; font-weight:800; margin:0;">
                         {pct_satisf}%
